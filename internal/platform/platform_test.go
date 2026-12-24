@@ -77,3 +77,21 @@ func TestPublic(t *testing.T) {
 		t.Error(r)
 	}
 }
+
+func TestChanged(t *testing.T) {
+	d, err := OpenDB(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.Exec("CREATE TABLE things(id INTEGER PRIMARY KEY, mark TEXT NOT NULL DEFAULT '')"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.Insert("things", Row{"id": 7}); err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []int64{1, 0} { // the second run must find nothing to do
+		if n, err := d.Changed("UPDATE things SET mark='a' WHERE id=7 AND mark<>'a'"); err != nil || n != want {
+			t.Errorf("run %d: %d, %v", i+1, n, err)
+		}
+	}
+}

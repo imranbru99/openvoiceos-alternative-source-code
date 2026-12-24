@@ -126,6 +126,15 @@ func (d *DB) Run(q string, args ...any) (int64, error) {
 	return res.LastInsertId()
 }
 
+// Changed executes a statement and returns the number of records it touched.
+func (d *DB) Changed(q string, args ...any) (int64, error) {
+	res, err := d.Exec(q, args...)
+	if err != nil {
+		return 0, err
+	}
+	return res.RowsAffected()
+}
+
 // Insert adds a record. Column names come from code, never from user input.
 func (d *DB) Insert(table string, r Row) (int64, error) {
 	cols, marks, args := []string{}, []string{}, []any{}

@@ -372,7 +372,7 @@ func (s *service) schedule(c context.Context, now time.Time) {
 			continue
 		}
 		mark := t.Format("2006-01-02 15:04")
-		if n, err := s.a.DB.Run("UPDATE routines SET last_run=? WHERE id=? AND last_run<>?", mark, r.I("id"), mark); err != nil || n == 0 {
+		if n, err := s.a.DB.Changed("UPDATE routines SET last_run=? WHERE id=? AND last_run<>?", mark, r.I("id"), mark); err != nil || n == 0 {
 			continue
 		}
 		ws, _ := s.a.DB.One("SELECT * FROM workspaces WHERE id=? AND status='active'", r.I("workspace_id"))
