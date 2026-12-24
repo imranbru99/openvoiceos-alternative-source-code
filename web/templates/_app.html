@@ -1,0 +1,11 @@
+{{define "extradocs"}}<h2>Send an announcement</h2><pre>curl -X POST {{.Base}}/api/v1/announce \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"text": "Dinner is ready", "room": "Kitchen", "urgent": false}'</pre><p>Leave out <code>room</code> to reach every room. The answer contains the number of <code>devices</code>. Urgent messages are spoken during quiet hours.</p>
+<h2>Connect your own device</h2><p>Devices use their own token instead of an API key. Create a pairing code on the device page and exchange it once:</p><pre>curl -X POST {{.Base}}/device/pair \
+  -H "Content-Type: application/json" -d '{"code": "K7QD-M2XA"}'</pre><p>Send the returned token as <code>Authorization: Bearer</code> with these requests:</p><div class="scroll"><table><tr><th>Request</th><th>What it does</th></tr><tr><td><code>GET /device/pending</code></td><td>Settings and waiting messages. Call it every 30 seconds at least, so the device counts as online.</td></tr><tr><td><code>GET /device/stream</code></td><td>Event stream. The event <code>wake</code> means that something is waiting.</td></tr><tr><td><code>POST /device/ack</code></td><td>Confirm messages: <code>{"ids": [12, 13]}</code></td></tr><tr><td><code>POST /device/say</code></td><td>Send what was heard: <code>{"text": "what time is it"}</code>. The answer contains <code>reply</code>.</td></tr></table></div>
+<h2>Routine steps</h2><pre>say Good night
+announce Workshop: Please switch off the tools
+announce everywhere: We are closing in ten minutes
+volume Bedroom: 20
+run Clock</pre>{{end}}
+{{define "tile"}}<div class="dev"><a href="/app/devices/{{.D.id}}"><i class="dot{{if .D.online}} on{{end}}"></i>{{.D.name}}</a>{{if not .D.paired}}<small>Not paired yet</small>{{else}}{{with .D.last}}<p>{{trunc 70 .text}} <small>{{ago .created_at}}</small></p>{{else}}<p><small>No messages yet</small></p>{{end}}{{if .Can}}<form method="post" action="/app/devices/{{.D.id}}/try" class="vol"><input type="range" name="volume" min="0" max="100" value="{{.D.volume}}" data-submit aria-label="Volume of {{.D.name}}"><small>{{.D.volume}}</small></form>{{end}}{{end}}</div>{{end}}

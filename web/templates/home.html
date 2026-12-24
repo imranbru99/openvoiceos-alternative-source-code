@@ -1,0 +1,9 @@
+{{define "page"}}{{template "pubtop" .}}<section class="hero"><div class="wrap"><h1>Give every room a voice</h1><p class="lead">Turn old tablets and small computers into room speakers. Talk to them, send announcements and run routines, from a server that is yours.</p><p class="row"><a class="btn" href="/register">Set up a room</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></p></div>
+<div class="wrap street"><div class="win"><small>Kitchen</small><p>“Dinner is ready”</p></div><div class="win up"><small>Workshop</small><p>“Dinner is ready”</p></div><div class="win night"><small>Bedroom, quiet hours</small><p>Shown without sound</p></div><div class="win up"><small>Living room</small><p>“I will tell everyone.”</p></div></div></section>
+<section class="wrap split"><div><h2>One phrase, many steps</h2><p>A routine is plain text, one step per line. Start it by voice, with a button, or at a set time.</p></div><pre>good night
+
+say Good night. The volume is down.
+volume everywhere: 20
+announce Workshop: Please switch off the tools</pre></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="Rooms with their devices, volume and latest messages" width="1400" height="875"></div>
+<section class="wrap"><h2>What it does</h2><div class="feats">{{range .Brand.Features}}<section><h3>{{.Title}}</h3><p>{{.Text}}</p></section>{{end}}</div></section><section class="wrap"><h2>Plans</h2>{{template "plans" .}}</section>{{template "pubend" .}}{{end}}
