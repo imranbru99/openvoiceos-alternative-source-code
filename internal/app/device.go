@@ -46,7 +46,7 @@ func (s *service) device(c *ctx) (Row, Row) {
 
 func (s *service) pending(d Row) Row {
 	_, _ = s.a.DB.Run("UPDATE devices SET last_seen=? WHERE id=?", platform.Now(), d.I("id"))
-	ms, _ := s.a.DB.All("SELECT id,kind,text,silent,origin,created_at FROM deliveries WHERE device_id=? AND state='queued' AND created_at>=? ORDER BY id LIMIT 20", d.I("id"), platform.Now()-keepFor)
+	ms, _ := s.a.DB.All("SELECT id,kind,text,silent,origin,created_at FROM deliveries WHERE device_id=? AND workspace_id=? AND state='queued' AND created_at>=? ORDER BY id LIMIT 20", d.I("id"), d.I("workspace_id"), platform.Now()-keepFor)
 	r, _ := s.a.DB.One("SELECT name FROM rooms WHERE id=?", d.I("room_id"))
 	return Row{"name": d.S("name"), "room": r.S("name"), "volume": d.I("volume"), "wake": d.S("wake"), "lang": d.S("lang"), "messages": ms}
 }

@@ -233,7 +233,7 @@ func (s *service) house(c *ctx) (string, Row, error) {
 			on++
 		}
 		d["paired"] = d.S("token") != ""
-		if t, _ := s.a.DB.One("SELECT text,created_at FROM deliveries WHERE device_id=? AND kind<>'volume' ORDER BY id DESC LIMIT 1", d.I("id")); t != nil {
+		if t, _ := s.a.DB.One("SELECT text,created_at FROM deliveries WHERE device_id=? AND workspace_id=? ORDER BY id DESC LIMIT 1", d.I("id"), c.WSID()); t != nil {
 			d["last"] = t
 		}
 		by[d.I("room_id")] = append(by[d.I("room_id")], d)
@@ -252,11 +252,11 @@ func (s *service) house(c *ctx) (string, Row, error) {
 }
 
 func (s *service) showDevice(c *ctx, d Row) error {
-	ts, err := s.a.DB.All("SELECT * FROM turns WHERE device_id=? ORDER BY id DESC LIMIT 6", d.I("id"))
+	ts, err := s.a.DB.All("SELECT * FROM turns WHERE device_id=? AND workspace_id=? ORDER BY id DESC LIMIT 6", d.I("id"), c.WSID())
 	if err != nil {
 		return err
 	}
-	ms, _ := s.a.DB.All("SELECT * FROM deliveries WHERE device_id=? ORDER BY id DESC LIMIT 8", d.I("id"))
+	ms, _ := s.a.DB.All("SELECT * FROM deliveries WHERE device_id=? AND workspace_id=? ORDER BY id DESC LIMIT 8", d.I("id"), c.WSID())
 	return c.Render("device", Row{"Title": d.S("name"), "D": d, "Turns": ts, "Messages": ms, "Online": d.I("last_seen") > platform.Now()-onlineFor, "Paired": d.S("token") != "", "CodeOK": d.S("code") != "" && d.I("code_until") > platform.Now(), "Base": s.a.Cfg.BaseURL})
 }
 

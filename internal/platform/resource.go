@@ -117,7 +117,7 @@ func (a *App) AddResource(rs *Resource) error {
 	if rs.Order == "" {
 		rs.Order = "id DESC"
 	}
-	cols := []string{"id INTEGER PRIMARY KEY", "workspace_id INTEGER NOT NULL", "created_by INTEGER NOT NULL DEFAULT 0", "created_at INTEGER NOT NULL", "updated_at INTEGER NOT NULL DEFAULT 0"}
+	cols := []string{"id INTEGER PRIMARY KEY AUTOINCREMENT", "workspace_id INTEGER NOT NULL", "created_by INTEGER NOT NULL DEFAULT 0", "created_at INTEGER NOT NULL", "updated_at INTEGER NOT NULL DEFAULT 0"}
 	typ := func(f Field) string {
 		if slices.Contains([]string{"number", "money", "bool", "ref"}, f.Type) {
 			return f.Name + " INTEGER NOT NULL DEFAULT 0"
