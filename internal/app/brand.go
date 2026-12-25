@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 		{Href: "/app/devices", Label: "Devices", Icon: "cpu", Min: "viewer"}, {Href: "/app/rooms", Label: "Rooms", Icon: "layers", Min: "viewer"}, {Href: "/app/routines", Label: "Routines", Icon: "bolt", Min: "viewer"}, {Href: "/app/skills", Label: "Skills", Icon: "brain", Min: "viewer"},
 		{Href: "/app/alarms", Label: "Timers", Icon: "clock", Min: "viewer"}, {Href: "/app/messages", Label: "Messages", Icon: "bell", Min: "viewer"}, {Href: "/app/heard", Label: "Heard", Icon: "chat", Min: "manager"},
 	},
-	Metrics:   map[string]string{"requests": "requests"},
+	Metrics: map[string]string{"requests": "requests"},
+	Post: platform.Post{Title: "Rooms that know when to be quiet", Summary: "The best announcement is often the one that waits.",
+		Body: "A speaker in every room is useful until the first message arrives at half past eleven in the evening. After that, people pull the plug.\n\nDecide on quiet hours before you decide on anything else. Then sort your messages: what may wake somebody, what may interrupt a meal and what can wait until morning. The first group should have two or three entries at most.\n\nRoomtone has quiet hours for this. Any old tablet will do as a screen to begin with, so you can try a single room first."},
 	About:     []string{"Room tone is the sound a room makes when nobody speaks. We like assistants that respect it.", "Roomtone reuses screens you already own, says what needs saying and stays quiet at night."},
 	DocsIntro: "Send announcements, connect your own devices and manage rooms, routines and skills.",
 }
